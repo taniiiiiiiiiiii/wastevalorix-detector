@@ -1,0 +1,50 @@
+item {
+  id: 1
+  name: "Plastic bottle"
+}
+
+item {
+  id: 2
+  name: "Plastic bag & wrapper"
+}
+
+item {
+  id: 3
+  name: "Plastic container/cup"
+}
+
+item {
+  id: 4
+  name: "Can (metal)"
+}
+
+item {
+  id: 5
+  name: "Carton/cardboard"
+}
+
+item {
+  id: 6
+  name: "Paper"
+}
+
+item {
+  id: 7
+  name: "Glass"
+}
+
+item {
+  id: 8
+  name: "Styrofoam"
+}
+
+item {
+  id: 9
+  name: "Cigarette"
+}
+
+item {
+  id: 10
+  name: "Other litter"
+}
+

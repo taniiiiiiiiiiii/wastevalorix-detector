@@ -1,0 +1,39 @@
+{
+  "classes": [
+    "Plastic bottle",
+    "Plastic bag & wrapper",
+    "Plastic container/cup",
+    "Can (metal)",
+    "Carton/cardboard",
+    "Paper",
+    "Glass",
+    "Styrofoam",
+    "Cigarette",
+    "Other litter"
+  ],
+  "class_id_to_name": {
+    "1": "Plastic bottle",
+    "2": "Plastic bag & wrapper",
+    "3": "Plastic container/cup",
+    "4": "Can (metal)",
+    "5": "Carton/cardboard",
+    "6": "Paper",
+    "7": "Glass",
+    "8": "Styrofoam",
+    "9": "Cigarette",
+    "10": "Other litter"
+  },
+  "input_size": 320,
+  "grid_size": 20,
+  "total_output_channels": 15,
+  "output_channel_layout": "[0] objectness_logit, [1:11] class_logits (apply softmax), [11:15] box_raw (tx,ty,tw,th -- apply sigmoid to all four)",
+  "box_decoding": "center_x = (grid_col + sigmoid(tx)) / grid_size; center_y = (grid_row + sigmoid(ty)) / grid_size; width = sigmoid(tw); height = sigmoid(th); box = [center_x - width/2, center_y - height/2, center_x + width/2, center_y + height/2] (normalized 0-1, format [xmin, ymin, xmax, ymax])",
+  "preprocessing": "Resize input image to (320, 320), then apply tf.keras.applications.mobilenet_v2.preprocess_input (NOT a plain /255.0 scaling). This matches the exact preprocessing MobileNetV2 was pretrained with, and scales pixel values to approximately the [-1, 1] range.",
+  "postprocessing": {
+    "objectness_threshold": 0.5,
+    "nms_iou_threshold": 0.5,
+    "nms_applied_per_class": true
+  },
+  "validation_map_at_iou_0.5": 0.0012361053544564181,
+  "test_map_at_iou_0.5": 0.009178053877901902
+}
